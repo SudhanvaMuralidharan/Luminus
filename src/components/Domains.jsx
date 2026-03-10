@@ -17,7 +17,7 @@ export default function Domains() {
         onClick: () => navigate(`/domain/${domain.slug}`),
         render: (
             <div className="masonry-card">
-                <div className="masonry-card-top">{domain.icon}</div>
+                <div className="masonry-card-top"></div>
                 <div className="masonry-card-content">
                     <h3>{domain.name}</h3>
                     <p>{domain.description}</p>
@@ -30,35 +30,56 @@ export default function Domains() {
         <section className="section section--alt" id="events">
             <div className="section-inner">
 
-                <span className="section-label">// 02 — EVENTS</span>
-                <h2 className="text-h1">Your Arena.</h2>
+            <span className="section-label">// 02 — EVENTS</span>
+            <h1 className="domains-title" style={{ fontSize: "5.5rem" }}>
+                Pick your <span className="gradient-text" style={{ fontSize: "5.5rem" }}>battleground.</span>
+            </h1>
+
 
                 <div className="domains-swap-layout">
 
                     <div className="domains-swap-info">
-                        <h3 className="domains-title">
-                            Pick your <span className="gradient-text">battleground.</span>
-                        </h3>
-
-                        <p className="domains-desc">
-                            Explore each domain. Click to enter.
-                        </p>
 
                         <div className="domains-list">
-                            {DOMAINS.map((d) => (
-                                <button
-                                    key={d.slug}
-                                    onClick={() => navigate(`/domain/${d.slug}`)}
-                                    className="domains-list-btn"
-                                >
-                                    {d.icon} {d.name}
-                                </button>
-                            ))}
+                            {DOMAINS.length === 0 ? (
+                                <p style={{ color: 'var(--text-secondary)' }}>
+                                    Domains will be announced soon. Check back for the full grid of events.
+                                </p>
+                            ) : (
+                                DOMAINS.map((d) => (
+                                    <button
+                                        key={d.slug}
+                                        type="button"
+                                        onClick={() => navigate(`/domain/${d.slug}`)}
+                                        className="domains-list-btn"
+                                        style={{ fontSize: '2.5rem' }}
+                                    >
+                                         {d.name}
+                                    </button>
+                                ))
+                            )}
                         </div>
                     </div>
 
                     <div className="domains-swap-stage">
-                        <Masonry items={items} />
+                        {items.length === 0 ? (
+                            <div
+                                className="glass-card"
+                                style={{
+                                    height: '100%',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    textAlign: 'center',
+                                }}
+                            >
+                                <p style={{ color: 'var(--text-secondary)' }}>
+                                    Once domains are live, a dynamic event grid will appear here.
+                                </p>
+                            </div>
+                        ) : (
+                            <Masonry items={items} />
+                        )}
                     </div>
 
                 </div>
